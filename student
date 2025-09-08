@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student-Mentor Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1f2937;
+            color: #d1d5db;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background-color: #374151;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+        }
+        .message-box {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            background-color: #4b5563;
+            color: #d1d5db;
+            z-index: 100;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .assignment-card {
+            background-color: #4b5563;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+        }
+        .file-upload {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #4b5563;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+        .file-upload:hover {
+            background-color: #4b5563;
+            border-color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app" class="container space-y-8">
+        <h1 class="text-4xl font-bold text-center text-white mb-4">Student-Mentor Portal</h1>
+        <div class="flex justify-between items-center bg-gray-600 rounded-lg p-3">
+            <span class="text-sm font-medium">Your User ID: <span id="userIdDisplay" class="font-bold text-yellow-300">Loading...</span></span>
+            <div class="flex items-center space-x-2">
+                <span class="text-sm font-medium">I am a:</span>
+                <select id="roleSelector" class="px-2 py-1 rounded-md bg-gray-700 text-white cursor-pointer focus:outline-none">
+                    <option value="student">Student</option>
+                    <option value="mentor">Mentor</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Student View -->
+        <div id="studentView" class="space-y-6 hidden">
+            <h2 class="text-2xl font-bold text-white">Student Dashboard</h2>
+            <div class="bg-gray-700 rounded-xl p-6 space-y-4">
+                <h3 class="text-xl font-semibold text-white">Submit New Assignment</h3>
+                <input type="text" id="assignmentStudentName" class="w-full px-4 py-2 rounded-lg bg-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Your Name" required>
+                <input type="text" id="assignmentSubject" class="w-full px-4 py-2 rounded-lg bg-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Subject (e.g., Math, Science)" required>
+                <select id="assignmentSession" class="w-full px-4 py-2 rounded-lg bg-gray-600 text-white focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    <option value="" disabled selected>Select a Session</option>
+                    <option value="Session 1">Session 1</option>
+                    <option value="Session 2">Session 2</option>
+                    <option value="Session 3">Session 3</option>
+                    <option value="Session 4">Session 4</option>
+                    <option value="Session 5">Session 5</option>
+                    <option value="Session 6">Session 6</option>
+                    <option value="Session 7">Session 7</option>
+                    <option value="Session 8">Session 8</option>
+                    <option value="Session 9">Session 9</option>
+                    <option value="Session 10">Session 10</option>
+                    <option value="Session 11">Session 11</option>
+                    <option value="Session 12">Session 12</option>
+                    <option value="Session 13">Session 13</option>
+                    <option value="Session 14">Session 14</option>
+                    <option value="Session 15">Session 15</option>
+                    <option value="Session 16">Session 16</option>
+                    <option value="Session 17">Session 17</option>
+                    <option value="Session 18">Session 18</option>
+                    <option value="Session 19">Session 19</option>
+                    <option value="Session 20">Session 20</option>
+                    <option value="Session 21">Session 21</option>
+                    <option value="Session 22">Session 22</option>
+                    <option value="Session 23">Session 23</option>
+                    <option value="Session 24">Session 24</option>
+                    <option value="Session 25">Session 25</option>
+                    <option value="Session 26">Session 26</option>
+                    <option value="Session 27">Session 27</option>
+                    <option value="Session 28">Session 28</option>
+                    <option value="Session 29">Session 29</option>
+                    <option value="Session 30">Session 30</option>
+                    <option value="Session 31">Session 31</option>
+                    <option value="Session 32">Session 32</option>
+                </select>
+                <input type="text" id="assignmentTitle" class="w-full px-4 py-2 rounded-lg bg-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Assignment Title (e.g., Essay on Photosynthesis)">
+                
+                <!-- File Upload Section -->
+                <label for="assignmentFile" class="file-upload">
+                    <span id="fileNameDisplay" class="text-sm text-gray-400">Click to select a file</span>
+                    <input type="file" id="assignmentFile" class="hidden">
+                </label>
+                
+                <button id="submitBtn" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-lg transition duration-200">Submit</button>
+            </div>
+
+            <h3 class="text-2xl font-bold text-white mt-8">My Submissions</h3>
+            <div id="mySubmissions" class="space-y-4">
+                <!-- Submissions will be dynamically inserted here -->
+            </div>
+        </div>
+
+        <!-- Mentor View -->
+        <div id="mentorView" class="space-y-6 hidden">
+            <h2 class="text-2xl font-bold text-white">Mentor Dashboard</h2>
+            <h3 class="text-xl font-semibold text-white">Assignments to Evaluate</h3>
+            <div id="assignmentsToEvaluate" class="space-y-4">
+                <!-- Assignments for evaluation will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Box for user feedback -->
+    <div id="messageBox" class="message-box hidden"></div>
+
+    <!-- Firebase SDKs -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, addDoc, setDoc, updateDoc, onSnapshot, collection, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Firebase configuration and variables provided by the environment
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        // --- Firebase Initialization and Auth ---
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+        
+        // Expose Firebase services to the global scope for easier access
+        window.db = db;
+        window.auth = auth;
+
+        let currentUserId = null;
+        let userRole = 'student'; // Default role
+
+        // Elements
+        const studentView = document.getElementById('studentView');
+        const mentorView = document.getElementById('mentorView');
+        const roleSelector = document.getElementById('roleSelector');
+        const userIdDisplay = document.getElementById('userIdDisplay');
+        const submitBtn = document.getElementById('submitBtn');
+        const assignmentStudentNameInput = document.getElementById('assignmentStudentName');
+        const assignmentSubjectInput = document.getElementById('assignmentSubject');
+        const assignmentSessionSelector = document.getElementById('assignmentSession');
+        const assignmentTitleInput = document.getElementById('assignmentTitle');
+        const assignmentFileInput = document.getElementById('assignmentFile');
+        const fileNameDisplay = document.getElementById('fileNameDisplay');
+        const mySubmissionsList = document.getElementById('mySubmissions');
+        const assignmentsToEvaluateList = document.getElementById('assignmentsToEvaluate');
+        const messageBox = document.getElementById('messageBox');
+        
+        // Path for the public assignments collection
+        const assignmentsCollection = collection(db, `artifacts/${appId}/public/data/assignments`);
+
+        // Display a message to the user
+        function showMessage(text) {
+            messageBox.textContent = text;
+            messageBox.classList.remove('hidden');
+            setTimeout(() => {
+                messageBox.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Switch between student and mentor views
+        function switchView(role) {
+            userRole = role;
+            if (role === 'student') {
+                studentView.classList.remove('hidden');
+                mentorView.classList.add('hidden');
+                fetchStudentSubmissions();
+            } else {
+                studentView.classList.add('hidden');
+                mentorView.classList.remove('hidden');
+                fetchMentorAssignments();
+            }
+        }
+        
+        // Function to render a single assignment card
+        function createAssignmentCard(assignment, viewMode) {
+            const card = document.createElement('div');
+            card.className = 'assignment-card';
+            
+            let content = `
+                <p class="text-xl font-semibold text-white">${assignment.title}</p>
+                <p class="text-gray-400 mt-1">Submitted File: <span class="text-blue-400 break-words">${assignment.content}</span></p>
+                <p class="mt-2">Status: <span class="font-bold text-sm rounded-full px-2 py-1 ${assignment.status === 'evaluated' ? 'bg-green-500 text-white' : 'bg-yellow-500 text-gray-800'}">${assignment.status}</span></p>
+            `;
+
+            // Display student info in both views
+            content += `<p class="text-gray-400 text-sm mt-2">Student Name: ${assignment.studentName}</p>`;
+            content += `<p class="text-gray-400 text-sm">Subject: ${assignment.subject}</p>`;
+            content += `<p class="text-gray-400 text-sm">Session: ${assignment.session}</p>`;
+
+            // Display mentor info in mentor view
+            if (viewMode === 'mentor') {
+                content += `<p class="text-gray-400 text-sm mt-1">Student ID: <span class="font-mono text-xs">${assignment.studentId}</span></p>`;
+                if (assignment.mentorId) {
+                    content += `<p class="text-gray-400 text-sm">Assigned Mentor: <span class="font-mono text-xs">${assignment.mentorId}</span></p>`;
+                }
+            }
+
+            // Display feedback if available
+            if (assignment.feedback) {
+                content += `<p class="mt-4 text-gray-300 border-l-4 border-gray-400 pl-3">Mentor Feedback:<br>"${assignment.feedback}"</p>`;
+            }
+            
+            // Add buttons based on view mode and status
+            if (viewMode === 'mentor') {
+                if (assignment.status === 'pending') {
+                    content += `<button class="claim-btn mt-4 bg-purple-500 hover:bg-purple-600 text-white py-2 px-4 rounded-lg transition duration-200 w-full" data-id="${assignment.id}">Claim & Evaluate</button>`;
+                } else if (assignment.status === 'claimed' && assignment.mentorId === currentUserId) {
+                    content += `
+                        <div class="mt-4">
+                            <textarea class="w-full p-2 rounded-md bg-gray-600 text-white feedback-textarea" rows="4" placeholder="Enter your feedback here..." data-id="${assignment.id}"></textarea>
+                            <button class="generate-feedback-btn mt-2 bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-lg transition duration-200 w-full flex items-center justify-center space-x-2" data-id="${assignment.id}">
+                                <span>✨ Generate Feedback ✨</span>
+                            </button>
+                            <button class="submit-feedback-btn mt-2 bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg transition duration-200 w-full" data-id="${assignment.id}">Submit Feedback</button>
+                        </div>
+                    `;
+                }
+            }
+
+            card.innerHTML = content;
+            return card;
+        }
+
+        // --- Firestore Data Handlers ---
+
+        // Listen for real-time updates for student's own submissions
+        function fetchStudentSubmissions() {
+            if (!currentUserId) return;
+            const q = query(assignmentsCollection, where("studentId", "==", currentUserId));
+            onSnapshot(q, (snapshot) => {
+                mySubmissionsList.innerHTML = ''; // Clear previous list
+                if (snapshot.empty) {
+                    mySubmissionsList.innerHTML = '<p class="text-gray-400 text-center py-4">You have no submitted assignments yet.</p>';
+                    return;
+                }
+                snapshot.forEach((doc) => {
+                    const assignment = { id: doc.id, ...doc.data() };
+                    const card = createAssignmentCard(assignment, 'student');
+                    mySubmissionsList.appendChild(card);
+                });
+            });
+        }
+
+        // Listen for real-time updates for mentor's assignments
+        function fetchMentorAssignments() {
+            if (!currentUserId) return;
+            // Fetch pending and claimed assignments (either claimed by me or unassigned)
+            const q = query(assignmentsCollection);
+            onSnapshot(q, async (snapshot) => {
+                assignmentsToEvaluateList.innerHTML = ''; // Clear previous list
+                if (snapshot.empty) {
+                    assignmentsToEvaluateList.innerHTML = '<p class="text-gray-400 text-center py-4">No assignments available for evaluation.</p>';
+                    return;
+                }
+                
+                const allAssignments = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                
+                // Sort assignments to show pending ones first
+                allAssignments.sort((a, b) => a.status.localeCompare(b.status));
+
+                allAssignments.forEach((assignment) => {
+                    // Only show pending assignments or those I have claimed
+                    if (assignment.status === 'pending' || assignment.mentorId === currentUserId) {
+                        const card = createAssignmentCard(assignment, 'mentor');
+                        assignmentsToEvaluateList.appendChild(card);
+                    }
+                });
+
+                // Attach event listeners after rendering
+                attachMentorEventListeners();
+            });
+        }
+        
+        // --- Gemini API Integration ---
+        async function generateFeedback(assignment) {
+            const feedbackTextarea = document.querySelector(`.feedback-textarea[data-id="${assignment.id}"]`);
+            const generateBtn = document.querySelector(`.generate-feedback-btn[data-id="${assignment.id}"]`);
+            
+            generateBtn.disabled = true;
+            generateBtn.innerHTML = `
+                <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <span>Generating...</span>
+            `;
+
+            const systemPrompt = `
+                Act as a helpful and constructive mentor. 
+                Generate a single, concise paragraph of feedback for a student's assignment.
+                The feedback should be encouraging, highlight a single strength, and suggest a single area for improvement.
+                Do not reference the student by name.
+            `;
+            const userQuery = `
+                Generate feedback for a student's submission.
+                Assignment Title: ${assignment.title}
+                Subject: ${assignment.subject}
+                Student Name: ${assignment.studentName}
+                Submission Content: "${assignment.content}"
+            `;
+            
+            try {
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    tools: [{ "google_search": {} }],
+                    systemInstruction: {
+                        parts: [{ text: systemPrompt }]
+                    },
+                };
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    feedbackTextarea.value = candidate.content.parts[0].text;
+                } else {
+                    showMessage("Could not generate feedback. Please try again.");
+                }
+
+            } catch (error) {
+                showMessage("An error occurred while generating feedback.");
+                console.error("Gemini API Error:", error);
+            } finally {
+                generateBtn.disabled = false;
+                generateBtn.innerHTML = `<span>✨ Generate Feedback ✨</span>`;
+            }
+        }
+
+        // Attach event listeners for mentor actions (claim and submit feedback)
+        function attachMentorEventListeners() {
+            assignmentsToEvaluateList.querySelectorAll('.claim-btn').forEach(btn => {
+                btn.onclick = () => {
+                    const assignmentId = btn.dataset.id;
+                    const assignmentRef = doc(db, assignmentsCollection.path, assignmentId);
+                    updateDoc(assignmentRef, {
+                        status: 'claimed',
+                        mentorId: currentUserId
+                    }).then(() => {
+                        showMessage('Assignment claimed successfully!');
+                    }).catch(error => {
+                        showMessage('Error claiming assignment.');
+                        console.error("Error claiming assignment: ", error);
+                    });
+                };
+            });
+
+            assignmentsToEvaluateList.querySelectorAll('.submit-feedback-btn').forEach(btn => {
+                btn.onclick = () => {
+                    const assignmentId = btn.dataset.id;
+                    const feedbackTextarea = document.querySelector(`.feedback-textarea[data-id="${assignmentId}"]`);
+                    const feedback = feedbackTextarea.value.trim();
+
+                    if (!feedback) {
+                        showMessage('Please enter feedback before submitting.');
+                        return;
+                    }
+
+                    const assignmentRef = doc(db, assignmentsCollection.path, assignmentId);
+                    updateDoc(assignmentRef, {
+                        status: 'evaluated',
+                        feedback: feedback,
+                        evaluatedAt: serverTimestamp()
+                    }).then(() => {
+                        showMessage('Feedback submitted successfully!');
+                    }).catch(error => {
+                        showMessage('Error submitting feedback.');
+                        console.error("Error submitting feedback: ", error);
+                    });
+                };
+            });
+
+            assignmentsToEvaluateList.querySelectorAll('.generate-feedback-btn').forEach(btn => {
+                btn.onclick = async () => {
+                    const assignmentId = btn.dataset.id;
+                    // Find the full assignment data from the Firestore snapshot
+                    const assignmentDoc = await getDoc(doc(db, assignmentsCollection.path, assignmentId));
+                    if (assignmentDoc.exists()) {
+                        await generateFeedback({ id: assignmentId, ...assignmentDoc.data() });
+                    }
+                };
+            });
+        }
+
+        // --- Main App Logic and Event Listeners ---
+        
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                currentUserId = user.uid;
+                userIdDisplay.textContent = currentUserId;
+                switchView(userRole); // Initial view load
+            } else {
+                // If no user, sign in with the custom token or anonymously
+                try {
+                    if (initialAuthToken) {
+                        await signInWithCustomToken(auth, initialAuthToken);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                } catch (error) {
+                    console.error("Error during authentication:", error);
+                    userIdDisplay.textContent = "Auth Error";
+                }
+            }
+        });
+
+        // Event listener for role selection
+        roleSelector.addEventListener('change', (e) => {
+            switchView(e.target.value);
+        });
+
+        // Event listener for file input change
+        assignmentFileInput.addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (file) {
+                fileNameDisplay.textContent = file.name;
+            } else {
+                fileNameDisplay.textContent = 'Click to select a file';
+            }
+        });
+
+        // Event listener for assignment submission
+        submitBtn.addEventListener('click', async () => {
+            const studentName = assignmentStudentNameInput.value.trim();
+            const subject = assignmentSubjectInput.value.trim();
+            const session = assignmentSessionSelector.value;
+            const title = assignmentTitleInput.value.trim();
+            const file = assignmentFileInput.files[0];
+
+            if (!studentName || !subject || !session || !title || !file) {
+                showMessage('Please fill out all the fields and select a file.');
+                return;
+            }
+
+            try {
+                await addDoc(assignmentsCollection, {
+                    studentId: currentUserId,
+                    studentName: studentName,
+                    subject: subject,
+                    session: session,
+                    title: title,
+                    content: file.name, // Save the file name instead of the file itself
+                    status: 'pending',
+                    createdAt: serverTimestamp(),
+                    mentorId: null,
+                    feedback: null
+                });
+                showMessage('Assignment submitted successfully!');
+                assignmentStudentNameInput.value = '';
+                assignmentSubjectInput.value = '';
+                assignmentSessionSelector.value = '';
+                assignmentTitleInput.value = '';
+                assignmentFileInput.value = '';
+                fileNameDisplay.textContent = 'Click to select a file';
+            } catch (e) {
+                showMessage('Error submitting assignment. Please try again.');
+                console.error("Error adding document: ", e);
+            }
+        });
+
+    </script>
+</body>
+</html>
